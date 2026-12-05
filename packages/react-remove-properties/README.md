@@ -23,6 +23,12 @@ or
 
 # @swc/plugin-react-remove-properties
 
+## 18.0.4
+
+### Patch Changes
+
+- 460a0ba: Update swc_core to 86.0.1.
+
 ## 18.0.3
 
 ### Patch Changes

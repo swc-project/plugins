@@ -65,6 +65,12 @@ export function sync() {
 
 # @swc/plugin-swc-sdk
 
+## 19.0.4
+
+### Patch Changes
+
+- 460a0ba: Update swc_core to 86.0.1.
+
 ## 19.0.3
 
 ### Patch Changes
