@@ -1,5 +1,11 @@
 # @swc/plugin-loadable-components
 
+## 17.0.4
+
+### Patch Changes
+
+- 460a0ba: Update swc_core to 86.0.1.
+
 ## 17.0.3
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @swc/plugin-experimental-feature-flags
 
+## 0.24.4
+
+### Patch Changes
+
+- 460a0ba: Update swc_core to 86.0.1.
+
 ## 0.24.3
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@swc/plugin-formatjs",
-  "version": "15.0.3",
+  "version": "15.0.4",
   "publishConfig": {
     "access": "public",
     "provenance": true

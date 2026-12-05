@@ -1,5 +1,11 @@
 # @swc-contrib/mut-cjs-exports
 
+## 20.0.4
+
+### Patch Changes
+
+- 460a0ba: Update swc_core to 86.0.1.
+
 ## 20.0.3
 
 ### Patch Changes
