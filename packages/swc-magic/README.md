@@ -26,6 +26,12 @@ markAsPure(() => console.log("This will be removed by the SWC minifier"));
 
 # @swc/plugin-swc-magic
 
+## 19.0.5
+
+### Patch Changes
+
+- Update swc_core to 87.0.0.
+
 ## 19.0.4
 
 ### Patch Changes
