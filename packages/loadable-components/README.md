@@ -46,6 +46,12 @@ import loadable from '@loadable/component';   // will be transformed
 
 # @swc/plugin-loadable-components
 
+## 17.0.5
+
+### Patch Changes
+
+- Update swc_core to 87.0.0.
+
 ## 17.0.4
 
 ### Patch Changes
