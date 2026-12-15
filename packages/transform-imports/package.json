@@ -1,6 +1,6 @@
 {
   "name": "@swc/plugin-transform-imports",
-  "version": "18.0.4",
+  "version": "18.0.5",
   "publishConfig": {
     "access": "public",
     "provenance": true

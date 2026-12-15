@@ -1,5 +1,11 @@
 # @swc/plugin-formatjs
 
+## 15.0.5
+
+### Patch Changes
+
+- Update swc_core to 87.0.0.
+
 ## 15.0.4
 
 ### Patch Changes
