@@ -363,6 +363,12 @@ This package includes TypeScript definitions. See `types.d.ts` for the full API.
 
 # @swc/plugin-experimental-feature-flags
 
+## 0.24.6
+
+### Patch Changes
+
+- ee52d8c: Update swc_core to 87.0.2.
+
 ## 0.24.5
 
 ### Patch Changes

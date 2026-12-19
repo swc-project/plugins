@@ -30,6 +30,12 @@ Then update your `.swcrc` file like below:
 
 # @swc/plugin-styled-components
 
+## 18.0.7
+
+### Patch Changes
+
+- ee52d8c: Update swc_core to 87.0.2.
+
 ## 18.0.6
 
 ### Patch Changes

@@ -117,6 +117,12 @@ export default nextConfig;
 
 # @swc-contrib/plugin-graphql-codegen-client-preset
 
+## 0.37.6
+
+### Patch Changes
+
+- ee52d8c: Update swc_core to 87.0.2.
+
 ## 0.37.5
 
 ### Patch Changes

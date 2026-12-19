@@ -73,7 +73,7 @@ Additional component names to extract messages from, e.g: `['FormattedFooBarMess
 
 ### **`additionalFunctionNames`**
 
-Additional function names to extract messages from, e.g: `['']`. Use this if you prefer to alias `formatMessage` to something shorter like ``.
+Additional function names to extract messages from, e.g: `['$formatMessage']`. Use this if you prefer to alias `formatMessage` to something shorter like `$t`.
 
 ### **`ast`**
 
@@ -100,6 +100,12 @@ For example, with `pragma: "@formatjs"`, a comment like:
 Will extract the metadata: `{project: "web", locale: "en", region: "us"}` that gets included with the extracted messages. This is useful for adding contextual information to your message extractions.
 
 # @swc/plugin-formatjs
+
+## 15.0.6
+
+### Patch Changes
+
+- ee52d8c: Update swc_core to 87.0.2.
 
 ## 15.0.5
 
