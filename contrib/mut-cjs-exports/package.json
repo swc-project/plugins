@@ -1,6 +1,6 @@
 {
     "name": "@swc-contrib/mut-cjs-exports",
-    "version": "20.0.5",
+    "version": "20.0.6",
     "publishConfig": {
         "access": "public",
         "provenance": true

@@ -1,5 +1,11 @@
 # @swc/plugin-import-meta-env
 
+## 0.2.6
+
+### Patch Changes
+
+- ee52d8c: Update swc_core to 87.0.2.
+
 ## 0.2.5
 
 ### Patch Changes

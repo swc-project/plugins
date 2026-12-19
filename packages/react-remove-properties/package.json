@@ -1,6 +1,6 @@
 {
   "name": "@swc/plugin-react-remove-properties",
-  "version": "18.0.5",
+  "version": "18.0.6",
   "publishConfig": {
     "access": "public",
     "provenance": true
