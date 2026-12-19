@@ -1,6 +1,6 @@
 {
   "name": "@swc-contrib/plugin-graphql-codegen-client-preset",
-  "version": "0.37.5",
+  "version": "0.37.6",
   "publishConfig": {
     "access": "public",
     "provenance": true

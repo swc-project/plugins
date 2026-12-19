@@ -4,6 +4,12 @@
 
 # @swc/plugin-jest
 
+## 18.0.6
+
+### Patch Changes
+
+- ee52d8c: Update swc_core to 87.0.2.
+
 ## 18.0.5
 
 ### Patch Changes
