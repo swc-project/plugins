@@ -1,6 +1,6 @@
 {
   "name": "@swc/plugin-styled-jsx",
-  "version": "20.0.6",
+  "version": "20.0.7",
   "publishConfig": {
     "access": "public",
     "provenance": true
