@@ -101,6 +101,12 @@ Will extract the metadata: `{project: "web", locale: "en", region: "us"}` that g
 
 # @swc/plugin-formatjs
 
+## 15.0.7
+
+### Patch Changes
+
+- 0953ca5: Update swc_core to 88.0.0.
+
 ## 15.0.6
 
 ### Patch Changes
