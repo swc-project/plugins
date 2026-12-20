@@ -1,6 +1,6 @@
 {
   "name": "@swc/plugin-styled-components",
-  "version": "18.0.7",
+  "version": "18.0.8",
   "publishConfig": {
     "access": "public",
     "provenance": true

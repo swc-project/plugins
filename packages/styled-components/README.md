@@ -30,6 +30,12 @@ Then update your `.swcrc` file like below:
 
 # @swc/plugin-styled-components
 
+## 18.0.8
+
+### Patch Changes
+
+- 0953ca5: Update swc_core to 88.0.0.
+
 ## 18.0.7
 
 ### Patch Changes

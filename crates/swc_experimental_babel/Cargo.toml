@@ -10,7 +10,7 @@ homepage     = { workspace = true }
 license      = { workspace = true }
 repository   = { workspace = true }
 rust-version = { workspace = true }
-version      = "29.0.0"
+version      = "30.0.0"
 
 [dependencies]
 anyhow           = { workspace = true }

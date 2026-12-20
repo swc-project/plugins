@@ -1,5 +1,11 @@
 # @swc/plugin-import-meta-env
 
+## 0.2.7
+
+### Patch Changes
+
+- 0953ca5: Update swc_core to 88.0.0.
+
 ## 0.2.6
 
 ### Patch Changes
