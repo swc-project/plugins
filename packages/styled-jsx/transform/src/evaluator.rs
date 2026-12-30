@@ -175,8 +175,8 @@ fn skip_wrappers(mut expr: &Expr) -> &Expr {
     }
 }
 
-/// Collects the variables that have one constant initializer and are not
-/// modified.
+/// Collects the `let` and `const` variables that have one constant initializer
+/// and are not modified.
 #[derive(Default)]
 struct Collector {
     /// The values of the variables visited so far.
@@ -305,6 +305,19 @@ impl Visit for Collector {
         self.visit_target(node);
     }
 
+    /// Code can read a `var` variable before its initializer runs, or if the
+    /// initializer never runs. This throws for `let` and `const`.
+    fn visit_var_decl(&mut self, node: &VarDecl) {
+        if node.kind != VarDeclKind::Var {
+            node.visit_children_with(self);
+            return;
+        }
+        for decl in &node.decls {
+            decl.name.visit_with(self);
+            decl.init.visit_with(self);
+        }
+    }
+
     fn visit_var_declarator(&mut self, node: &VarDeclarator) {
         let (Pat::Ident(name), Some(init), false) = (&node.name, &node.init, self.in_target) else {
             node.visit_children_with(self);
@@ -430,11 +443,18 @@ mod tests {
         assert_dynamic("let a = 'red'; ({ a } = props)", "a");
         assert_dynamic("let a = 'red'; for (a of props) {}", "a");
         assert_dynamic("let a = 'red'; const f = () => { a = 'blue' }", "a");
-        assert_dynamic("var a = 'red'; var a = 'blue'", "a");
-        assert_dynamic("use(a); var a = 'red'", "a");
+        assert_dynamic("use(a); const a = 'red'", "a");
         assert_dynamic("const a = 'red'; eval('')", "a");
         // The write is after the initializer that depends on the variable.
         assert_dynamic("let a = 'red'; const b = a + 'x'; a = 'blue'", "b");
+    }
+
+    #[test]
+    fn var_variables_are_dynamic() {
+        assert_dynamic("if (props.active) { var a = 'red' }", "a || 'blue'");
+        assert_dynamic("switch (props.a) { case 1: var a = 'red' }", "a");
+        // `f` can run before the initializer.
+        assert_dynamic("f(); var a = 'red'; function f() { use(a) }", "a");
     }
 
     #[test]
