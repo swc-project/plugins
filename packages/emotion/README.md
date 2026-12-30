@@ -34,6 +34,12 @@ Source code for plugin itself (not transforms) are copied from https://github.co
 
 # @swc/plugin-emotion
 
+## 20.0.8
+
+### Patch Changes
+
+- e4e5092: Update swc_core to 89.0.0.
+
 ## 20.0.7
 
 ### Patch Changes

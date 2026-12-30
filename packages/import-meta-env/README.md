@@ -47,6 +47,12 @@ and replace the package name in your plugin configuration.
 
 # @swc/plugin-import-meta-env
 
+## 0.2.8
+
+### Patch Changes
+
+- e4e5092: Update swc_core to 89.0.0.
+
 ## 0.2.7
 
 ### Patch Changes
