@@ -1,5 +1,11 @@
 # @swc/plugin-swc-sdk
 
+## 19.0.8
+
+### Patch Changes
+
+- e4e5092: Update swc_core to 89.0.0.
+
 ## 19.0.7
 
 ### Patch Changes
