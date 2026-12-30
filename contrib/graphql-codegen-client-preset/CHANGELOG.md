@@ -1,5 +1,11 @@
 # @swc-contrib/plugin-graphql-codegen-client-preset
 
+## 0.37.8
+
+### Patch Changes
+
+- e4e5092: Update swc_core to 89.0.0.
+
 ## 0.37.7
 
 ### Patch Changes

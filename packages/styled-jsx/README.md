@@ -4,6 +4,13 @@
 
 # @swc/plugin-styled-jsx
 
+## 20.0.8
+
+### Patch Changes
+
+- a414de7: Detect static styles without the SWC minifier. This prevents panics on TypeScript syntax and stale styles when a constant object is modified.
+- e4e5092: Update swc_core to 89.0.0.
+
 ## 20.0.7
 
 ### Patch Changes
