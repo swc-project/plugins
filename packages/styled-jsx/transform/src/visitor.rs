@@ -8,14 +8,11 @@ use swc_common::{
     errors::HANDLER, util::take::Take, FileName, SourceMap, SourceMapper, Span, Spanned, DUMMY_SP,
 };
 use swc_ecma_ast::*;
-use swc_ecma_minifier::{
-    eval::{EvalResult, Evaluator},
-    marks::Marks,
-};
 use swc_ecma_utils::{collect_decls, prepend_stmt, private_ident};
 use swc_ecma_visit::{Fold, FoldWith, Visit, VisitWith};
 
 use crate::{
+    evaluator::Evaluator,
     style::{ExternalStyle, JSXStyle, LocalStyle},
     utils::{
         add, and, compute_class_names, get_usable_import_specifier, hash_string, ident,
@@ -117,7 +114,7 @@ struct StyledJSXTransformer<'a> {
     add_hash: Option<(Id, String)>,
     add_default_decl: Option<(Id, Expr)>,
     in_function_params: bool,
-    evaluator: Option<Evaluator>,
+    evaluator: Evaluator,
     visiting_styled_jsx_descendants: bool,
 }
 
@@ -455,7 +452,7 @@ impl Fold for StyledJSXTransformer<'_> {
 
     fn fold_module(&mut self, module: Module) -> Module {
         self.bindings = collect_decls(&module);
-        self.evaluator = Some(Evaluator::new(module.clone(), Marks::new()));
+        self.evaluator = Evaluator::new(&module);
         self.style_import_name = Some(get_usable_import_specifier(&module.body));
         let module = module.fold_children_with(self);
         if self.file_has_css_resolve
@@ -529,14 +526,12 @@ impl StyledJSXTransformer<'_> {
                 css_span = *span;
                 is_dynamic = false;
             }
-            StyleExpr::Tpl(
-                Tpl {
+            StyleExpr::Tpl(tpl, expr) => {
+                let Tpl {
                     exprs,
                     quasis,
                     span,
-                },
-                expr,
-            ) => {
+                } = tpl;
                 if exprs.is_empty() {
                     hasher.write(quasis[0].raw.as_bytes());
                     css = quasis[0].raw.to_string();
@@ -573,12 +568,7 @@ impl StyledJSXTransformer<'_> {
                     }
                     css = s;
                     css_span = *span;
-                    is_dynamic = if self.func_scope_level > 0 {
-                        let res = self.evaluator.as_mut().unwrap().eval(expr);
-                        !matches!(res, Some(EvalResult::Lit(_)))
-                    } else {
-                        false
-                    };
+                    is_dynamic = self.func_scope_level > 0 && !self.evaluator.is_static(tpl);
                     expressions.clone_from(exprs);
                 }
             }
