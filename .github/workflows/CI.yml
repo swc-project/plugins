@@ -79,7 +79,7 @@ jobs:
         env: 
           RUSTFLAGS: "--cfg swc_ast_unknown"
         run: >
-          cargo check --workspace --exclude swc_plugin_styled_jsx --exclude styled_jsx
+          cargo check --workspace
           --exclude swc_plugin_formatjs --exclude swc_formatjs_transform
 
   cargo-test:
